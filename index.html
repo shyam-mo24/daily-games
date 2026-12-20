@@ -1,6 +1,395 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Daily games</title>
-<style>body{font-family:system-ui,sans-serif;max-width:40rem;margin:4rem auto;padding:0 1rem;color:#222}</style></head>
-<body><h1>Daily games</h1><p>Leaderboard coming soon.</p></body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily games league</title>
+<meta name="theme-color" content="#f0d5c6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f0d5c6;      /* sports-final pink newsprint */
+    --paper-2: #e8c7b6;    /* shaded rows, bar track */
+    --ink: #221c1a;
+    --ink-2: #5b4a44;      /* secondary text, 7.0:1 on paper */
+    --rule: #b8968a;
+    --navy: #1e3a5c;       /* the one accent: leaders, links, focus */
+    --cond: "Barlow Condensed", "Arial Narrow", sans-serif;
+    --body: "Barlow", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font: 400 1rem/1.45 var(--body);
+    font-variant-numeric: tabular-nums;
+  }
+  .page { max-width: 44rem; margin: 0 auto; padding: 1.25rem 1rem 3rem; }
+  a { color: var(--navy); }
+  :focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
+
+  /* masthead */
+  .mast { border-bottom: 6px double var(--ink); padding-bottom: .6rem; margin-bottom: 1.5rem; }
+  .mast h1 {
+    font: 800 clamp(3rem, 14vw, 5.75rem)/.82 var(--cond);
+    letter-spacing: -.01em; margin: 0;
+  }
+  .mast .edition {
+    display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+    border-top: 1px solid var(--ink); margin-top: .55rem; padding-top: .35rem;
+    font: 600 1.05rem/1.2 var(--cond); color: var(--ink-2);
+  }
+
+  h2 { font: 700 1.9rem/1 var(--cond); margin: 0; }
+  section { margin: 0 0 2.5rem; }
+  .sec-head {
+    display: flex; align-items: baseline; justify-content: space-between; gap: .75rem;
+    border-bottom: 2px solid var(--ink); padding-bottom: .3rem; margin-bottom: .2rem;
+  }
+  .note { color: var(--ink-2); font-size: .9rem; margin: .5rem 0 0; }
+
+  /* controls */
+  .seg { display: inline-flex; border: 1.5px solid var(--ink); }
+  .seg button, .daynav button, select {
+    font: 600 1rem/1 var(--cond); color: var(--ink); background: transparent;
+    border: 0; padding: .4rem .7rem; cursor: pointer; min-height: 2.25rem;
+  }
+  .seg button + button { border-left: 1.5px solid var(--ink); }
+  .seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+  .daynav { display: inline-flex; align-items: center; gap: .1rem; }
+  .daynav button { font-size: 1.4rem; padding: .2rem .55rem; }
+  .daynav button:disabled { opacity: .3; cursor: default; }
+  .daynav span { font: 600 1.15rem/1 var(--cond); min-width: 9.5rem; text-align: center; }
+  select { border: 1.5px solid var(--ink); background: var(--paper); }
+
+  /* tables */
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: .5rem .4rem; text-align: left; vertical-align: baseline; }
+  thead th {
+    font: 600 .95rem/1.1 var(--cond); color: var(--ink-2);
+    border-bottom: 1px solid var(--ink);
+  }
+  tbody tr { border-bottom: 1px solid var(--rule); }
+  .num { text-align: right; }
+  .game { font: 700 1.2rem/1.1 var(--cond); white-space: nowrap; }
+  .res { font: 600 1.25rem/1 var(--cond); }
+  .res.best { color: var(--navy); }
+  .res.best::after { content: " ●"; font-size: .7em; vertical-align: .15em; }
+  .res.none { color: var(--rule); font-weight: 500; }
+  .res small { font: 500 .85rem var(--body); color: var(--ink-2); }
+
+  /* league table */
+  .league td { font-size: 1.05rem; }
+  .league .pos { width: 2.2rem; font: 700 1.3rem/1 var(--cond); color: var(--ink-2); }
+  .league .player { font: 700 1.35rem/1 var(--cond); }
+  .league .pts { font: 800 1.6rem/1 var(--cond); }
+  .league tr.leader .pts, .league tr.leader .player { color: var(--navy); }
+  .league tbody tr:nth-child(odd) { background: var(--paper-2); }
+
+  /* game records */
+  .records { display: grid; gap: 1.75rem 2rem; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); margin-top: 1rem; }
+  .record h3 { font: 700 1.5rem/1 var(--cond); margin: 0 0 .4rem; border-bottom: 1px solid var(--ink); padding-bottom: .25rem; }
+
+  /* distribution bars: one hue, thin, rounded data-end */
+  .dist { display: grid; grid-template-columns: 1.6rem 1fr 2rem; align-items: center; gap: .15rem .4rem; margin-top: .5rem; font-size: .9rem; }
+  .dist .lab { color: var(--ink-2); text-align: right; font-family: var(--cond); font-weight: 600; }
+  .dist .track { display: block; height: .7rem; background: var(--paper-2); }
+  .dist .bar { display: block; height: 100%; background: var(--navy); border-radius: 0 4px 4px 0; min-width: 2px; }
+  .dist .bar.zero { min-width: 0; }
+  details { margin-top: .6rem; }
+  summary { cursor: pointer; font: 600 1.05rem var(--cond); color: var(--navy); }
+  .dist-block + .dist-block { margin-top: .8rem; }
+  .dist-block > b { font: 700 1.05rem/1 var(--cond); }
+  .rec-table td, .rec-table th { padding: .35rem .3rem; }
+  .rec-table td { font: 600 1.1rem/1 var(--cond); }
+  .dist .n { font-family: var(--cond); font-weight: 600; }
+
+  .h2h-pick { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; margin: .8rem 0 .4rem; font: 600 1.1rem var(--cond); }
+
+  .status { border: 1.5px solid var(--ink); padding: .6rem .8rem; margin-bottom: 1.5rem; background: var(--paper-2); }
+  .status b { font-family: var(--cond); font-size: 1.1rem; }
+  footer { border-top: 1px solid var(--ink); padding-top: .6rem; color: var(--ink-2); font-size: .88rem; }
+  footer p { margin: .2rem 0; }
+  .empty { padding: 1rem 0; color: var(--ink-2); }
+  @media (max-width: 30rem) {
+    th, td { padding: .45rem .25rem; }
+    .daynav span { min-width: 7.5rem; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="mast">
+    <h1>Daily games league</h1>
+    <div class="edition"><span id="edition">Loading results…</span><span id="updated"></span></div>
+  </header>
+
+  <div id="status" class="status" hidden></div>
+
+  <section aria-labelledby="day-h">
+    <div class="sec-head">
+      <h2 id="day-h">Results</h2>
+      <div class="daynav">
+        <button id="prev" aria-label="Previous day">‹</button>
+        <span id="dayLabel" aria-live="polite"></span>
+        <button id="next" aria-label="Next day">›</button>
+      </div>
+    </div>
+    <div id="dayTable"></div>
+  </section>
+
+  <section aria-labelledby="league-h">
+    <div class="sec-head">
+      <h2 id="league-h">Table</h2>
+      <div class="seg" role="group" aria-label="Period">
+        <button data-period="week" aria-pressed="false">Week</button>
+        <button data-period="month" aria-pressed="true">Month</button>
+        <button data-period="all" aria-pressed="false">All time</button>
+      </div>
+    </div>
+    <div id="league"></div>
+    <p class="note">Each game, each day: the best score gets 10 points, then 8, 6, 5, 4, 3, 2, 1. Ties share. Not playing scores 0.</p>
+  </section>
+
+  <section aria-labelledby="h2h-h" id="h2hSection" hidden>
+    <div class="sec-head"><h2 id="h2h-h">Head to head</h2></div>
+    <div class="h2h-pick">
+      <select id="h2hA" aria-label="First player"></select> v <select id="h2hB" aria-label="Second player"></select>
+    </div>
+    <div id="h2h"></div>
+    <p class="note">Days you both played the same game. Wins, draws and losses.</p>
+  </section>
+
+  <section aria-labelledby="rec-h">
+    <div class="sec-head"><h2 id="rec-h">By game</h2></div>
+    <div id="records" class="records"></div>
+  </section>
+
+  <footer>
+    <p>Results are pulled from each game twice a day. Today's games appear after the next update.</p>
+    <p id="foot"></p>
+  </footer>
+</div>
+
+<script>
+const GAMES = {
+  wordle:   { name: "Wordle",   lower: true,  max: 6,
+              fmt: r => r.solved ? `${r.score}/6` : "X/6" },
+  chartle:  { name: "Chartle",  lower: true,  max: 5,
+              fmt: r => r.solved ? `${r.score}/5` : "X/5" },
+  krillion: { name: "Krillion", lower: false, fmt: r => r.score },
+  farflung: { name: "Farflung", lower: false, fmt: r => r.score },
+  fermi:    { name: "Fermi",    lower: false, fmt: r => `${Math.round(r.score)}<small>/300</small>` },
+};
+const ORDER = Object.keys(GAMES);
+const POINTS = [10, 8, 6, 5, 4, 3, 2, 1];
+
+let DATA, players = [], days = [], dayIdx = 0, period = "month";
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+const fmtDay = (d, opts = { weekday: "long", day: "numeric", month: "long" }) =>
+  new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", { ...opts, timeZone: "UTC" });
+
+function better(game, a, b) {  // >0 if a beats b
+  const g = GAMES[game];
+  return g.lower ? b.score - a.score : a.score - b.score;
+}
+
+// points for one game on one day: {player: points}
+function dayPoints(rows, game) {
+  const sorted = [...rows].sort((a, b) => better(game, b, a));
+  const out = {};
+  let i = 0;
+  while (i < sorted.length) {
+    let j = i;
+    while (j + 1 < sorted.length && better(game, sorted[j + 1], sorted[i]) === 0) j++;
+    const share = POINTS.slice(i, j + 1);
+    const pts = share.length ? share.reduce((s, x) => s + x, 0) / share.length : 0;
+    for (let k = i; k <= j; k++) out[sorted[k].player] = { pts, win: i === 0 };
+    i = j + 1;
+  }
+  return out;
+}
+
+function byDayGame(results) {
+  const m = {};
+  for (const r of results) ((m[r.day] ??= {})[r.game] ??= []).push(r);
+  return m;
+}
+
+function renderDay() {
+  const day = days[dayIdx];
+  $("dayLabel").textContent = day ? fmtDay(day, { weekday: "short", day: "numeric", month: "short" }) : "";
+  $("prev").disabled = dayIdx >= days.length - 1;
+  $("next").disabled = dayIdx <= 0;
+  const games = DATA.idx[day] || {};
+  const cols = players.map(p => `<th class="num" scope="col">${esc(DATA.players[p])}</th>`).join("");
+  const rows = ORDER.map(g => {
+    const rs = games[g] || [];
+    const best = rs.length > 1 ? rs.reduce((b, r) => better(g, r, b) > 0 ? r : b) : null;
+    const cells = players.map(p => {
+      const r = rs.find(x => x.player === p);
+      if (!r) return `<td class="num"><span class="res none">–</span></td>`;
+      const isBest = best && better(g, r, best) === 0;
+      return `<td class="num"><span class="res${isBest ? " best" : ""}">${GAMES[g].fmt(r)}</span></td>`;
+    }).join("");
+    return `<tr><th scope="row" class="game">${GAMES[g].name}</th>${cells}</tr>`;
+  }).join("");
+  $("dayTable").innerHTML = `<table><thead><tr><th scope="col">Game</th>${cols}</tr></thead><tbody>${rows}</tbody></table>`;
+}
+
+function inPeriod(day) {
+  if (period === "all") return true;
+  const latest = new Date(days[0] + "T12:00:00Z");
+  const d = new Date(day + "T12:00:00Z");
+  if (period === "month") return d.getUTCFullYear() === latest.getUTCFullYear() && d.getUTCMonth() === latest.getUTCMonth();
+  return (latest - d) / 864e5 < 7;
+}
+
+function renderLeague() {
+  const t = Object.fromEntries(players.map(p => [p, { p, pts: 0, played: 0, wins: 0 }]));
+  for (const day of days.filter(inPeriod)) {
+    for (const [g, rs] of Object.entries(DATA.idx[day])) {
+      const pts = dayPoints(rs, g);
+      for (const [p, v] of Object.entries(pts)) {
+        if (!t[p]) continue;
+        t[p].pts += v.pts; t[p].played++;
+        if (v.win && rs.length > 1) t[p].wins++;
+      }
+    }
+  }
+  const rows = Object.values(t).sort((a, b) => b.pts - a.pts || b.wins - a.wins);
+  if (!rows.some(r => r.played)) {
+    $("league").innerHTML = `<p class="empty">No games in this period yet.</p>`; return;
+  }
+  $("league").innerHTML = `<table class="league"><thead><tr>
+      <th scope="col">Pos</th><th scope="col">Player</th>
+      <th scope="col" class="num" title="Games played">Played</th>
+      <th scope="col" class="num" title="Days won outright or shared">Won</th>
+      <th scope="col" class="num">Pts</th></tr></thead><tbody>${
+    rows.map((r, i) => `<tr class="${i === 0 ? "leader" : ""}"><td class="pos">${i + 1}</td>
+      <td class="player">${esc(DATA.players[r.p])}</td><td class="num">${r.played}</td>
+      <td class="num">${r.wins}</td><td class="num pts">${Math.round(r.pts * 10) / 10}</td></tr>`).join("")
+  }</tbody></table>`;
+}
+
+function renderH2H() {
+  if (players.length < 2) { $("h2hSection").hidden = true; return; }
+  $("h2hSection").hidden = false;
+  const a = $("h2hA").value, b = $("h2hB").value;
+  if (a === b) { $("h2h").innerHTML = `<p class="empty">Pick two different players.</p>`; return; }
+  const rec = Object.fromEntries(ORDER.map(g => [g, [0, 0, 0]]));
+  for (const day of days) for (const [g, rs] of Object.entries(DATA.idx[day])) {
+    const ra = rs.find(r => r.player === a), rb = rs.find(r => r.player === b);
+    if (!ra || !rb) continue;
+    const c = better(g, ra, rb);
+    rec[g][c > 0 ? 0 : c === 0 ? 1 : 2]++;
+  }
+  const tot = [0, 1, 2].map(i => ORDER.reduce((s, g) => s + rec[g][i], 0));
+  const row = (label, [w, d, l], strong) =>
+    `<tr><th scope="row" class="game"${strong ? "" : ""}>${label}</th><td class="num res">${w}</td><td class="num res">${d}</td><td class="num res">${l}</td></tr>`;
+  $("h2h").innerHTML = `<table><thead><tr><th scope="col">Game</th>
+    <th scope="col" class="num">${esc(DATA.players[a])} won</th><th scope="col" class="num">Drawn</th>
+    <th scope="col" class="num">${esc(DATA.players[b])} won</th></tr></thead><tbody>
+    ${ORDER.map(g => row(GAMES[g].name, rec[g])).join("")}${row("All games", tot, true)}</tbody></table>`;
+}
+
+function streak(playerDays) {  // consecutive days up to the latest day
+  let n = 0, d = new Date(days[0] + "T12:00:00Z");
+  const set = new Set(playerDays);
+  while (set.has(d.toISOString().slice(0, 10))) { n++; d = new Date(d - 864e5); }
+  return n;
+}
+
+function renderRecords() {
+  const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
+  $("records").innerHTML = ORDER.map(g => {
+    const G = GAMES[g];
+    const rs = DATA.results.filter(r => r.game === g);
+    if (!rs.length) return `<div class="record"><h3>${G.name}</h3><p class="empty">No results yet.</p></div>`;
+    const stats = players.map(p => {
+      const mine = rs.filter(r => r.player === p);
+      if (!mine.length) return null;
+      const scores = mine.filter(r => r.solved || !G.lower).map(r => r.score);
+      const avg = scores.length ? scores.reduce((s, x) => s + x, 0) / scores.length : null;
+      const best = mine.reduce((b, r) => better(g, r, b) > 0 ? r : b);
+      return { p, mine, avg, best, run: streak(mine.map(r => r.day)) };
+    }).filter(Boolean);
+    const rows = stats.map(x => `<tr><th scope="row" class="game">${esc(DATA.players[x.p])}</th>
+      <td class="num">${x.mine.length}</td><td class="num">${x.avg == null ? "–" : Math.round(x.avg * 10) / 10}</td>
+      <td class="num">${G.fmt(x.best)}</td><td class="num">${x.run}</td></tr>`).join("");
+    let dist = "";
+    if (G.lower) {
+      const blocks = stats.map(x => {
+        const counts = Array.from({ length: G.max }, (_, i) => x.mine.filter(r => r.solved && r.score === i + 1).length);
+        const fails = x.mine.filter(r => !r.solved).length;
+        const top = Math.max(1, ...counts, fails);
+        const bar = (lab, n) => `<span class="lab">${lab}</span><span class="track" title="${plural(n, "game")} in ${lab}"><span class="bar${n ? "" : " zero"}" style="width:${n / top * 100}%"></span></span><span class="n">${n}</span>`;
+        return `<div class="dist-block">${stats.length > 1 ? `<b>${esc(DATA.players[x.p])}</b>` : ""}
+          <div class="dist" role="img" aria-label="${esc(DATA.players[x.p])}: ${counts.map((n, i) => `${i + 1} guesses ${n}`).join(", ")}, failed ${fails}">${counts.map((n, i) => bar(i + 1, n)).join("")}${bar("X", fails)}</div></div>`;
+      }).join("");
+      dist = `<details><summary>Guess distribution</summary>${blocks}</details>`;
+    }
+    return `<div class="record"><h3>${G.name}</h3><table class="rec-table"><thead><tr><th scope="col">Player</th>
+      <th scope="col" class="num">Played</th><th scope="col" class="num">${G.lower ? "Avg guesses" : "Avg"}</th>
+      <th scope="col" class="num">Best</th><th scope="col" class="num" title="Days in a row, up to the latest day">Run</th></tr></thead>
+      <tbody>${rows}</tbody></table>${dist}</div>`;
+  }).join("");
+}
+
+function renderStatus() {
+  const bad = (DATA.last_run || []).filter(r => !r.ok);
+  if (!bad.length) return;
+  $("status").hidden = false;
+  $("status").innerHTML = `<b>Needs reconnecting.</b> The last update couldn't read ${bad.map(r =>
+    `${esc(GAMES[r.game]?.name || r.game)} for ${esc(DATA.players[r.player] || r.player)}`).join(", ")}. Their scores will stop updating until they reconnect.`;
+}
+
+function renderAll() { renderDay(); renderLeague(); renderH2H(); renderRecords(); }
+
+async function load() {
+  try {
+    const res = await fetch("data/results.json", { cache: "no-store" });
+    DATA = await res.json();
+  } catch (e) {
+    $("edition").textContent = "Results couldn't load. Refresh to try again.";
+    return;
+  }
+  DATA.results = DATA.results.filter(r => GAMES[r.game] && DATA.players[r.player]);
+  DATA.idx = byDayGame(DATA.results);
+  players = Object.keys(DATA.players).sort((a, b) => DATA.players[a].localeCompare(DATA.players[b]));
+  days = Object.keys(DATA.idx).sort().reverse();
+  if (!days.length) {
+    $("edition").textContent = "No results yet. They appear after the next update.";
+    return;
+  }
+  $("edition").textContent = `Latest: ${fmtDay(days[0])}`;
+  if (DATA.updated_at) {
+    const u = new Date(DATA.updated_at);
+    const t = u.toLocaleString("en-GB", { weekday: "short", hour: "2-digit", minute: "2-digit" });
+    $("updated").textContent = `Updated ${t}`;
+    $("foot").textContent = `${players.length} player${players.length === 1 ? "" : "s"}, ${DATA.results.length} results.`;
+  }
+  for (const [i, sel] of [$("h2hA"), $("h2hB")].entries()) {
+    sel.innerHTML = players.map(p => `<option value="${esc(p)}">${esc(DATA.players[p])}</option>`).join("");
+    sel.selectedIndex = Math.min(i, players.length - 1);
+    sel.onchange = renderH2H;
+  }
+  renderStatus();
+  renderAll();
+}
+
+$("prev").onclick = () => { dayIdx = Math.min(dayIdx + 1, days.length - 1); renderDay(); };
+$("next").onclick = () => { dayIdx = Math.max(dayIdx - 1, 0); renderDay(); };
+document.querySelectorAll(".seg button").forEach(b => b.onclick = () => {
+  period = b.dataset.period;
+  document.querySelectorAll(".seg button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  renderLeague();
+});
+load();
+</script>
+</body>
 </html>
