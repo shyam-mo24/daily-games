@@ -1,6 +1,958 @@
 {
-  "last_run": [],
-  "players": {},
-  "results": [],
-  "updated_at": "2026-12-20T16:18:24+00:00"
+  "last_run": [
+    {
+      "game": "chartle",
+      "ok": true,
+      "player": "shyam"
+    },
+    {
+      "game": "farflung",
+      "ok": true,
+      "player": "shyam"
+    },
+    {
+      "game": "fermi",
+      "ok": true,
+      "player": "shyam"
+    },
+    {
+      "game": "krillion",
+      "ok": true,
+      "player": "shyam"
+    },
+    {
+      "game": "wordle",
+      "ok": true,
+      "player": "shyam"
+    }
+  ],
+  "players": {
+    "shyam": "Shyam"
+  },
+  "results": [
+    {
+      "day": "2026-07-14",
+      "detail": {
+        "guesses": 3,
+        "title": "Capture (wild) fishery production"
+      },
+      "game": "chartle",
+      "player": "shyam",
+      "score": 3,
+      "solved": true
+    },
+    {
+      "day": "2026-10-29",
+      "detail": {
+        "guesses": 5,
+        "title": "Number of homicides"
+      },
+      "game": "chartle",
+      "player": "shyam",
+      "score": 6,
+      "solved": false
+    },
+    {
+      "day": "2026-10-30",
+      "detail": {
+        "guesses": 5,
+        "title": "Nurses and midwives per 1,000 people"
+      },
+      "game": "chartle",
+      "player": "shyam",
+      "score": 6,
+      "solved": false
+    },
+    {
+      "day": "2026-11-04",
+      "detail": {
+        "guesses": 5,
+        "title": "Avocado production"
+      },
+      "game": "chartle",
+      "player": "shyam",
+      "score": 6,
+      "solved": false
+    },
+    {
+      "day": "2026-11-06",
+      "detail": {
+        "guesses": 4,
+        "title": "Pistachio production"
+      },
+      "game": "chartle",
+      "player": "shyam",
+      "score": 4,
+      "solved": true
+    },
+    {
+      "day": "2026-11-09",
+      "detail": {
+        "guesses": 5,
+        "title": "Geothermal energy capacity"
+      },
+      "game": "chartle",
+      "player": "shyam",
+      "score": 6,
+      "solved": false
+    },
+    {
+      "day": "2026-11-10",
+      "detail": {
+        "guesses": 5,
+        "title": "Maternal mortality ratio"
+      },
+      "game": "chartle",
+      "player": "shyam",
+      "score": 6,
+      "solved": false
+    },
+    {
+      "day": "2026-11-12",
+      "detail": {
+        "guesses": 5,
+        "title": "Blueberry production"
+      },
+      "game": "chartle",
+      "player": "shyam",
+      "score": 6,
+      "solved": false
+    },
+    {
+      "day": "2026-11-14",
+      "detail": {
+        "guesses": 5,
+        "title": "Share of the population that is undernourished"
+      },
+      "game": "chartle",
+      "player": "shyam",
+      "score": 6,
+      "solved": false
+    },
+    {
+      "day": "2026-11-14",
+      "detail": {
+        "game_no": 122,
+        "tiers": [
+          "rare",
+          "rare",
+          "schooler",
+          "schooler",
+          "rare",
+          "rare",
+          "miss"
+        ]
+      },
+      "game": "krillion",
+      "player": "shyam",
+      "score": 300,
+      "solved": true
+    },
+    {
+      "day": "2026-11-15",
+      "detail": {
+        "guesses": 5,
+        "title": "Exports of lemons and limes"
+      },
+      "game": "chartle",
+      "player": "shyam",
+      "score": 6,
+      "solved": false
+    },
+    {
+      "day": "2026-11-16",
+      "detail": {
+        "game_no": 124,
+        "tiers": [
+          "krillion",
+          "deepcut",
+          "rare",
+          "deepcut",
+          "miss",
+          "plankton",
+          "rare"
+        ]
+      },
+      "game": "krillion",
+      "player": "shyam",
+      "score": 400,
+      "solved": true
+    },
+    {
+      "day": "2026-11-17",
+      "detail": {
+        "guesses": 4,
+        "title": "Honey production"
+      },
+      "game": "chartle",
+      "player": "shyam",
+      "score": 4,
+      "solved": true
+    },
+    {
+      "day": "2026-11-18",
+      "detail": {
+        "guesses": 1,
+        "title": "Kiwi production"
+      },
+      "game": "chartle",
+      "player": "shyam",
+      "score": 1,
+      "solved": true
+    },
+    {
+      "day": "2026-11-18",
+      "detail": {
+        "game_no": 126,
+        "tiers": [
+          "schooler",
+          "rare",
+          "schooler",
+          "deepcut",
+          "plankton",
+          "schooler",
+          "rare"
+        ]
+      },
+      "game": "krillion",
+      "player": "shyam",
+      "score": 305,
+      "solved": true
+    },
+    {
+      "day": "2026-11-19",
+      "detail": {
+        "guesses": 1,
+        "title": "Military spending"
+      },
+      "game": "chartle",
+      "player": "shyam",
+      "score": 1,
+      "solved": true
+    },
+    {
+      "day": "2026-11-19",
+      "detail": {
+        "game_no": 127,
+        "tiers": [
+          "rare",
+          "miss",
+          "miss",
+          "deepcut",
+          "rare",
+          "rare",
+          "schooler"
+        ]
+      },
+      "game": "krillion",
+      "player": "shyam",
+      "score": 295,
+      "solved": true
+    },
+    {
+      "day": "2026-11-20",
+      "detail": {
+        "guesses": 5,
+        "title": "Exports of olives"
+      },
+      "game": "chartle",
+      "player": "shyam",
+      "score": 6,
+      "solved": false
+    },
+    {
+      "day": "2026-11-20",
+      "detail": {
+        "game_no": 128,
+        "tiers": [
+          "schooler",
+          "schooler",
+          "schooler",
+          "plankton",
+          "schooler",
+          "deepcut",
+          "deepcut"
+        ]
+      },
+      "game": "krillion",
+      "player": "shyam",
+      "score": 300,
+      "solved": true
+    },
+    {
+      "day": "2026-11-26",
+      "detail": {
+        "guesses": 5,
+        "title": "Milk production per capita"
+      },
+      "game": "chartle",
+      "player": "shyam",
+      "score": 6,
+      "solved": false
+    },
+    {
+      "day": "2026-11-26",
+      "detail": {
+        "game_no": 134,
+        "tiers": [
+          "miss",
+          "rare",
+          "schooler",
+          "schooler",
+          "plankton",
+          "deepcut",
+          "rare"
+        ]
+      },
+      "game": "krillion",
+      "player": "shyam",
+      "score": 275,
+      "solved": true
+    },
+    {
+      "day": "2026-11-27",
+      "detail": {
+        "guesses": 5,
+        "title": "Strawberry production per capita"
+      },
+      "game": "chartle",
+      "player": "shyam",
+      "score": 6,
+      "solved": false
+    },
+    {
+      "day": "2026-11-27",
+      "detail": {
+        "game_no": 135,
+        "tiers": [
+          "rare",
+          "deepcut",
+          "rare",
+          "rare",
+          "rare",
+          "plankton",
+          "miss"
+        ]
+      },
+      "game": "krillion",
+      "player": "shyam",
+      "score": 335,
+      "solved": true
+    },
+    {
+      "day": "2026-11-28",
+      "detail": {
+        "guesses": 1,
+        "title": "Cranberry production"
+      },
+      "game": "chartle",
+      "player": "shyam",
+      "score": 1,
+      "solved": true
+    },
+    {
+      "day": "2026-11-28",
+      "detail": {
+        "game_no": 136,
+        "tiers": [
+          "deepcut",
+          "rare",
+          "rare",
+          "deepcut",
+          "deepcut",
+          "rare",
+          "rare"
+        ]
+      },
+      "game": "krillion",
+      "player": "shyam",
+      "score": 495,
+      "solved": true
+    },
+    {
+      "day": "2026-11-30",
+      "detail": {
+        "guesses": 5,
+        "title": "Sorghum production"
+      },
+      "game": "chartle",
+      "player": "shyam",
+      "score": 5,
+      "solved": true
+    },
+    {
+      "day": "2026-11-30",
+      "detail": {
+        "game_no": 138,
+        "tiers": [
+          "deepcut",
+          "deepcut",
+          "rare",
+          "rare",
+          "rare",
+          "deepcut",
+          "rare"
+        ]
+      },
+      "game": "krillion",
+      "player": "shyam",
+      "score": 495,
+      "solved": true
+    },
+    {
+      "day": "2026-12-01",
+      "detail": {
+        "guesses": 5,
+        "title": "Exports of rice"
+      },
+      "game": "chartle",
+      "player": "shyam",
+      "score": 6,
+      "solved": false
+    },
+    {
+      "day": "2026-12-01",
+      "detail": {
+        "game_no": 139,
+        "tiers": [
+          "deepcut",
+          "deepcut",
+          "deepcut",
+          "schooler",
+          "rare",
+          "deepcut",
+          "deepcut"
+        ]
+      },
+      "game": "krillion",
+      "player": "shyam",
+      "score": 515,
+      "solved": true
+    },
+    {
+      "day": "2026-12-02",
+      "detail": {
+        "guesses": 5,
+        "title": "Foreign aid given as a share of national income"
+      },
+      "game": "chartle",
+      "player": "shyam",
+      "score": 5,
+      "solved": true
+    },
+    {
+      "day": "2026-12-03",
+      "detail": {
+        "guesses": 5,
+        "title": "Exports of soybean"
+      },
+      "game": "chartle",
+      "player": "shyam",
+      "score": 6,
+      "solved": false
+    },
+    {
+      "day": "2026-12-03",
+      "detail": {
+        "game_no": 141,
+        "tiers": [
+          "deepcut",
+          "plankton",
+          "deepcut",
+          "rare",
+          "rare",
+          "rare",
+          "rare"
+        ]
+      },
+      "game": "krillion",
+      "player": "shyam",
+      "score": 420,
+      "solved": true
+    },
+    {
+      "day": "2026-12-04",
+      "detail": {
+        "guesses": 3,
+        "title": "Uranium production"
+      },
+      "game": "chartle",
+      "player": "shyam",
+      "score": 3,
+      "solved": true
+    },
+    {
+      "day": "2026-12-04",
+      "detail": {
+        "game_no": 142,
+        "tiers": [
+          "rare",
+          "rare",
+          "rare",
+          "rare",
+          "rare",
+          "rare",
+          "deepcut"
+        ]
+      },
+      "game": "krillion",
+      "player": "shyam",
+      "score": 445,
+      "solved": true
+    },
+    {
+      "day": "2026-12-05",
+      "detail": {
+        "guesses": 5,
+        "title": "Exports of wine"
+      },
+      "game": "chartle",
+      "player": "shyam",
+      "score": 6,
+      "solved": false
+    },
+    {
+      "day": "2026-12-06",
+      "detail": {
+        "guesses": 1,
+        "title": "Sesame oil production"
+      },
+      "game": "chartle",
+      "player": "shyam",
+      "score": 1,
+      "solved": true
+    },
+    {
+      "day": "2026-12-06",
+      "detail": {
+        "game_no": 144,
+        "tiers": [
+          "deepcut",
+          "deepcut",
+          "deepcut",
+          "rare",
+          "rare",
+          "rare",
+          "rare"
+        ]
+      },
+      "game": "krillion",
+      "player": "shyam",
+      "score": 495,
+      "solved": true
+    },
+    {
+      "day": "2026-12-07",
+      "detail": {
+        "guesses": 5,
+        "title": "Internally displaced people"
+      },
+      "game": "chartle",
+      "player": "shyam",
+      "score": 6,
+      "solved": false
+    },
+    {
+      "day": "2026-12-07",
+      "detail": {
+        "rounds": 5,
+        "tiers": [
+          "farflung",
+          "wayfarer",
+          "farflung",
+          "lost",
+          "wayfarer"
+        ]
+      },
+      "game": "farflung",
+      "player": "shyam",
+      "score": 340,
+      "solved": true
+    },
+    {
+      "day": "2026-12-07",
+      "detail": {
+        "game_no": 145,
+        "tiers": [
+          "rare",
+          "schooler",
+          "rare",
+          "plankton",
+          "rare",
+          "deepcut",
+          "rare"
+        ]
+      },
+      "game": "krillion",
+      "player": "shyam",
+      "score": 365,
+      "solved": true
+    },
+    {
+      "day": "2026-12-08",
+      "detail": {
+        "guesses": 5,
+        "title": "Exports of wheat"
+      },
+      "game": "chartle",
+      "player": "shyam",
+      "score": 6,
+      "solved": false
+    },
+    {
+      "day": "2026-12-08",
+      "detail": {
+        "rounds": 5,
+        "tiers": [
+          "wayfarer",
+          "wayfarer",
+          "wayfarer",
+          "lost",
+          "wayfarer"
+        ]
+      },
+      "game": "farflung",
+      "player": "shyam",
+      "score": 280,
+      "solved": true
+    },
+    {
+      "day": "2026-12-08",
+      "detail": {
+        "game_no": 146,
+        "tiers": [
+          "plankton",
+          "deepcut",
+          "rare",
+          "rare",
+          "rare",
+          "rare",
+          "deepcut"
+        ]
+      },
+      "game": "krillion",
+      "player": "shyam",
+      "score": 420,
+      "solved": true
+    },
+    {
+      "day": "2026-12-09",
+      "detail": {
+        "guesses": 3,
+        "title": "Number of live buffaloes"
+      },
+      "game": "chartle",
+      "player": "shyam",
+      "score": 3,
+      "solved": true
+    },
+    {
+      "day": "2026-12-09",
+      "detail": {
+        "rounds": 5,
+        "tiers": [
+          "wayfarer",
+          "uncharted",
+          "uncharted",
+          "lost",
+          "uncharted"
+        ]
+      },
+      "game": "farflung",
+      "player": "shyam",
+      "score": 325,
+      "solved": true
+    },
+    {
+      "day": "2026-12-09",
+      "detail": {
+        "missing_answers": [],
+        "per_question": [
+          95.6,
+          98.0,
+          99.5
+        ]
+      },
+      "game": "fermi",
+      "player": "shyam",
+      "score": 293.1,
+      "solved": true
+    },
+    {
+      "day": "2026-12-09",
+      "detail": {
+        "game_no": 147,
+        "tiers": [
+          "rare",
+          "deepcut",
+          "deepcut",
+          "rare",
+          "schooler",
+          "rare",
+          "rare"
+        ]
+      },
+      "game": "krillion",
+      "player": "shyam",
+      "score": 440,
+      "solved": true
+    },
+    {
+      "day": "2026-12-10",
+      "detail": {
+        "rounds": 5,
+        "tiers": [
+          "uncharted",
+          "lost",
+          "wayfarer",
+          "farflung",
+          "wayfarer"
+        ]
+      },
+      "game": "farflung",
+      "player": "shyam",
+      "score": 325,
+      "solved": true
+    },
+    {
+      "day": "2026-12-10",
+      "detail": {
+        "game_no": 148,
+        "tiers": [
+          "deepcut",
+          "deepcut",
+          "schooler",
+          "plankton",
+          "deepcut",
+          "schooler",
+          "schooler"
+        ]
+      },
+      "game": "krillion",
+      "player": "shyam",
+      "score": 355,
+      "solved": true
+    },
+    {
+      "day": "2026-12-11",
+      "detail": {
+        "guesses": 3,
+        "title": "Geothermal energy capacity"
+      },
+      "game": "chartle",
+      "player": "shyam",
+      "score": 3,
+      "solved": true
+    },
+    {
+      "day": "2026-12-11",
+      "detail": {
+        "rounds": 5,
+        "tiers": [
+          "uncharted",
+          "farflung",
+          "uncharted",
+          "wayfarer",
+          "wayfarer"
+        ]
+      },
+      "game": "farflung",
+      "player": "shyam",
+      "score": 410,
+      "solved": true
+    },
+    {
+      "day": "2026-12-12",
+      "detail": {
+        "rounds": 5,
+        "tiers": [
+          "uncharted",
+          "uncharted",
+          "uncharted",
+          "wayfarer",
+          "lost"
+        ]
+      },
+      "game": "farflung",
+      "player": "shyam",
+      "score": 325,
+      "solved": true
+    },
+    {
+      "day": "2026-12-13",
+      "detail": {
+        "rounds": 5,
+        "tiers": [
+          "farflung",
+          "wayfarer",
+          "farflung",
+          "farflung",
+          "lost"
+        ]
+      },
+      "game": "farflung",
+      "player": "shyam",
+      "score": 370,
+      "solved": true
+    },
+    {
+      "day": "2026-12-14",
+      "detail": {
+        "rounds": 5,
+        "tiers": [
+          "uncharted",
+          "farflung",
+          "lost",
+          "uncharted",
+          "traveller"
+        ]
+      },
+      "game": "farflung",
+      "player": "shyam",
+      "score": 325,
+      "solved": true
+    },
+    {
+      "day": "2026-12-15",
+      "detail": {
+        "rounds": 5,
+        "tiers": [
+          "uncharted",
+          "lost",
+          "farflung",
+          "wayfarer",
+          "traveller"
+        ]
+      },
+      "game": "farflung",
+      "player": "shyam",
+      "score": 310,
+      "solved": true
+    },
+    {
+      "day": "2026-12-16",
+      "detail": {
+        "rounds": 5,
+        "tiers": [
+          "uncharted",
+          "lost",
+          "lost",
+          "lost",
+          "lost"
+        ]
+      },
+      "game": "farflung",
+      "player": "shyam",
+      "score": 85,
+      "solved": true
+    },
+    {
+      "day": "2026-12-17",
+      "detail": {
+        "guesses": 5,
+        "title": "Electricity generation"
+      },
+      "game": "chartle",
+      "player": "shyam",
+      "score": 6,
+      "solved": false
+    },
+    {
+      "day": "2026-12-17",
+      "detail": {
+        "rounds": 5,
+        "tiers": [
+          "lost",
+          "lost",
+          "uncharted",
+          "tourist",
+          "traveller"
+        ]
+      },
+      "game": "farflung",
+      "player": "shyam",
+      "score": 180,
+      "solved": true
+    },
+    {
+      "day": "2026-12-17",
+      "detail": {
+        "missing_answers": [],
+        "per_question": [
+          68.0,
+          84.1,
+          0.0
+        ]
+      },
+      "game": "fermi",
+      "player": "shyam",
+      "score": 152.1,
+      "solved": true
+    },
+    {
+      "day": "2026-12-17",
+      "detail": {
+        "game_no": 155,
+        "tiers": [
+          "deepcut",
+          "rare",
+          "miss",
+          "deepcut",
+          "rare",
+          "deepcut",
+          "rare"
+        ]
+      },
+      "game": "krillion",
+      "player": "shyam",
+      "score": 435,
+      "solved": true
+    },
+    {
+      "day": "2026-12-18",
+      "detail": {
+        "rounds": 5,
+        "tiers": [
+          "wayfarer",
+          "lost",
+          "tourist",
+          "lost",
+          "wayfarer"
+        ]
+      },
+      "game": "farflung",
+      "player": "shyam",
+      "score": 180,
+      "solved": true
+    },
+    {
+      "day": "2026-12-19",
+      "detail": {
+        "guesses": 4,
+        "title": "Blueberry production"
+      },
+      "game": "chartle",
+      "player": "shyam",
+      "score": 4,
+      "solved": true
+    },
+    {
+      "day": "2026-12-19",
+      "detail": {
+        "rounds": 5,
+        "tiers": [
+          "lost",
+          "farflung",
+          "farflung",
+          "lost",
+          "lost"
+        ]
+      },
+      "game": "farflung",
+      "player": "shyam",
+      "score": 200,
+      "solved": true
+    }
+  ],
+  "updated_at": "2026-12-20T19:50:13+00:00"
 }
