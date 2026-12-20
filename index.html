@@ -74,6 +74,7 @@
   tbody tr { border-bottom: 1px solid var(--rule); }
   .num { text-align: right; }
   .game { font: 700 1.2rem/1.1 var(--cond); white-space: nowrap; }
+  .game .pd { display: block; font: 500 .85rem/1.2 var(--body); color: var(--ink-2); }
   .res { font: 600 1.25rem/1 var(--cond); }
   .res.best { color: var(--navy); }
   .res.best::after { content: " ●"; font-size: .7em; vertical-align: .15em; }
@@ -168,7 +169,7 @@
   </section>
 
   <footer>
-    <p>Results are pulled from each game twice a day. Today's games appear after the next update.</p>
+    <p>Results are pulled from each game twice a day. Today's games appear after the next update. Wordle and Chartle are dated by each player's own calendar day; the other games by their puzzle date.</p>
     <p id="foot"></p>
   </footer>
 </div>
@@ -186,7 +187,7 @@ const GAMES = {
 const ORDER = Object.keys(GAMES);
 const POINTS = [10, 8, 6, 5, 4, 3, 2, 1];
 
-let DATA, players = [], days = [], dayIdx = 0, period = "month";
+let DATA, players = [], days = [], dayIdx = 0, period = "month", gameLatest = {}, maxBack = 0;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
@@ -220,15 +221,23 @@ function byDayGame(results) {
   return m;
 }
 
+// Each game runs on its own date: Wordle and Chartle use the player's local date,
+// others their own puzzle date. So step back per game from that game's latest puzzle.
+function gameDay(g, k) {
+  const latest = gameLatest[g];
+  if (!latest) return null;
+  return new Date(new Date(latest + "T12:00:00Z") - k * 864e5).toISOString().slice(0, 10);
+}
+
 function renderDay() {
-  const day = days[dayIdx];
-  $("dayLabel").textContent = day ? fmtDay(day, { weekday: "short", day: "numeric", month: "short" }) : "";
-  $("prev").disabled = dayIdx >= days.length - 1;
-  $("next").disabled = dayIdx <= 0;
-  const games = DATA.idx[day] || {};
+  const k = dayIdx;
+  $("dayLabel").textContent = k === 0 ? "Latest" : k === 1 ? "1 day earlier" : `${k} days earlier`;
+  $("prev").disabled = k >= maxBack;
+  $("next").disabled = k <= 0;
   const cols = players.map(p => `<th class="num" scope="col">${esc(DATA.players[p])}</th>`).join("");
   const rows = ORDER.map(g => {
-    const rs = games[g] || [];
+    const day = gameDay(g, k);
+    const rs = (day && DATA.idx[day] && DATA.idx[day][g]) || [];
     const best = rs.length > 1 ? rs.reduce((b, r) => better(g, r, b) > 0 ? r : b) : null;
     const cells = players.map(p => {
       const r = rs.find(x => x.player === p);
@@ -236,7 +245,8 @@ function renderDay() {
       const isBest = best && better(g, r, best) === 0;
       return `<td class="num"><span class="res${isBest ? " best" : ""}">${GAMES[g].fmt(r)}</span></td>`;
     }).join("");
-    return `<tr><th scope="row" class="game">${GAMES[g].name}</th>${cells}</tr>`;
+    const date = day ? fmtDay(day, { weekday: "short", day: "numeric", month: "short" }) : "";
+    return `<tr><th scope="row" class="game">${GAMES[g].name}<span class="pd">${date}</span></th>${cells}</tr>`;
   }).join("");
   $("dayTable").innerHTML = `<table><thead><tr><th scope="col">Game</th>${cols}</tr></thead><tbody>${rows}</tbody></table>`;
 }
@@ -362,6 +372,9 @@ async function load() {
   DATA.idx = byDayGame(DATA.results);
   players = Object.keys(DATA.players).sort((a, b) => DATA.players[a].localeCompare(DATA.players[b]));
   days = Object.keys(DATA.idx).sort().reverse();
+  for (const r of DATA.results) if (!gameLatest[r.game] || r.day > gameLatest[r.game]) gameLatest[r.game] = r.day;
+  const earliest = days[days.length - 1];
+  maxBack = Math.max(0, ...Object.values(gameLatest).map(d => Math.round((new Date(d) - new Date(earliest)) / 864e5)));
   if (!days.length) {
     $("edition").textContent = "No results yet. They appear after the next update.";
     return;
@@ -382,7 +395,7 @@ async function load() {
   renderAll();
 }
 
-$("prev").onclick = () => { dayIdx = Math.min(dayIdx + 1, days.length - 1); renderDay(); };
+$("prev").onclick = () => { dayIdx = Math.min(dayIdx + 1, maxBack); renderDay(); };
 $("next").onclick = () => { dayIdx = Math.max(dayIdx - 1, 0); renderDay(); };
 document.querySelectorAll(".seg button").forEach(b => b.onclick = () => {
   period = b.dataset.period;
