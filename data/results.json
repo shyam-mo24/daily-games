@@ -952,7 +952,79 @@
       "player": "shyam",
       "score": 200,
       "solved": true
+    },
+    {
+      "day": "2026-12-20",
+      "detail": {
+        "rounds": 5,
+        "tiers": [
+          "lost",
+          "lost",
+          "lost",
+          "lost",
+          "wayfarer"
+        ]
+      },
+      "game": "farflung",
+      "player": "shyam",
+      "score": 70,
+      "solved": true
+    },
+    {
+      "day": "2026-12-20",
+      "detail": {
+        "missing_answers": [],
+        "per_question": [
+          92.6,
+          91.4,
+          62.4
+        ]
+      },
+      "game": "fermi",
+      "player": "shyam",
+      "score": 246.4,
+      "solved": true
+    },
+    {
+      "day": "2026-12-20",
+      "detail": {
+        "game_no": 158,
+        "tiers": [
+          "deepcut",
+          "deepcut",
+          "rare",
+          "plankton",
+          "schooler",
+          "rare",
+          "rare"
+        ]
+      },
+      "game": "krillion",
+      "player": "shyam",
+      "score": 390,
+      "solved": true
+    },
+    {
+      "day": "2026-12-21",
+      "detail": {
+        "guesses": 3,
+        "title": "Asylum seekers by country of origin"
+      },
+      "game": "chartle",
+      "player": "shyam",
+      "score": 3,
+      "solved": true
+    },
+    {
+      "day": "2026-12-21",
+      "detail": {
+        "guesses": 3
+      },
+      "game": "wordle",
+      "player": "shyam",
+      "score": 3,
+      "solved": true
     }
   ],
-  "updated_at": "2026-12-20T19:50:13+00:00"
+  "updated_at": "2026-12-20T20:17:42+00:00"
 }
