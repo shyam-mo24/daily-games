@@ -1077,5 +1077,24 @@
       "solved": true
     }
   ],
-  "updated_at": "2026-12-21T16:56:35+00:00"
+  "totals": {
+    "shyam": {
+      "wordle": {
+        "current_streak": 1,
+        "guesses": {
+          "1": 0,
+          "2": 7,
+          "3": 36,
+          "4": 50,
+          "5": 48,
+          "6": 17,
+          "fail": 7
+        },
+        "max_streak": 11,
+        "played": 165,
+        "won": 158
+      }
+    }
+  },
+  "updated_at": "2026-12-21T17:06:09+00:00"
 }
