@@ -331,14 +331,32 @@ function renderRecords() {
       const best = mine.reduce((b, r) => better(g, r, b) > 0 ? r : b);
       return { p, mine, avg, best, run: streak(mine.map(r => r.day)) };
     }).filter(Boolean);
-    const rows = stats.map(x => `<tr><th scope="row" class="game">${esc(DATA.players[x.p])}</th>
-      <td class="num">${x.mine.length}</td><td class="num">${x.avg == null ? "–" : Math.round(x.avg * 10) / 10}</td>
-      <td class="num">${G.fmt(x.best)}</td><td class="num">${x.run}</td></tr>`).join("");
+    // Wordle: NYT keeps all-time stats, so show those rather than only the days since joining.
+    const T = (p) => g === "wordle" && DATA.totals && DATA.totals[p] && DATA.totals[p].wordle;
+    for (const x of stats) {
+      const t = T(x.p);
+      if (!t) continue;
+      const counts = [1, 2, 3, 4, 5, 6].map((n) => t.guesses[n] || 0);
+      const wins = counts.reduce((a, b) => a + b, 0);
+      x.allTime = { played: t.played, counts, fails: t.guesses.fail || 0,
+                    avg: wins ? counts.reduce((s, c, i) => s + c * (i + 1), 0) / wins : null,
+                    best: counts.findIndex((c) => c > 0) + 1, run: t.current_streak ?? 0 };
+    }
+    const allTimeNote = stats.some((x) => x.allTime) ? `<p class="note">All-time stats from your NYT account.</p>` : "";
+    const rows = stats.map(x => {
+      const a = x.allTime;
+      const played = a ? a.played : x.mine.length;
+      const avg = a ? a.avg : x.avg;
+      const best = a ? (a.best > 0 ? `${a.best}/6` : "–") : G.fmt(x.best);
+      return `<tr><th scope="row" class="game">${esc(DATA.players[x.p])}</th>
+      <td class="num">${played}</td><td class="num">${avg == null ? "–" : Math.round(avg * 10) / 10}</td>
+      <td class="num">${best}</td><td class="num">${a ? a.run : x.run}</td></tr>`;
+    }).join("");
     let dist = "";
     if (G.lower) {
       const blocks = stats.map(x => {
-        const counts = Array.from({ length: G.max }, (_, i) => x.mine.filter(r => r.solved && r.score === i + 1).length);
-        const fails = x.mine.filter(r => !r.solved).length;
+        const counts = x.allTime ? x.allTime.counts : Array.from({ length: G.max }, (_, i) => x.mine.filter(r => r.solved && r.score === i + 1).length);
+        const fails = x.allTime ? x.allTime.fails : x.mine.filter(r => !r.solved).length;
         const top = Math.max(1, ...counts, fails);
         const bar = (lab, n) => `<span class="lab">${lab}</span><span class="track" title="${plural(n, "game")} in ${lab}"><span class="bar${n ? "" : " zero"}" style="width:${n / top * 100}%"></span></span><span class="n">${n}</span>`;
         return `<div class="dist-block">${stats.length > 1 ? `<b>${esc(DATA.players[x.p])}</b>` : ""}
@@ -349,7 +367,7 @@ function renderRecords() {
     return `<div class="record"><h3>${G.name}</h3><table class="rec-table"><thead><tr><th scope="col">Player</th>
       <th scope="col" class="num">Played</th><th scope="col" class="num">${G.lower ? "Avg guesses" : "Avg"}</th>
       <th scope="col" class="num">Best</th><th scope="col" class="num" title="Days in a row, up to the latest day">Run</th></tr></thead>
-      <tbody>${rows}</tbody></table>${dist}</div>`;
+      <tbody>${rows}</tbody></table>${allTimeNote}${dist}</div>`;
   }).join("");
 }
 
