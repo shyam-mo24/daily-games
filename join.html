@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join the Daily Games League</title>
+<meta name="theme-color" content="#f0d5c6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --paper: #f0d5c6; --paper-2: #e8c7b6; --ink: #221c1a; --ink-2: #5b4a44; --rule: #b8968a; --navy: #1e3a5c;
+          --cond: "Barlow Condensed", "Arial Narrow", sans-serif; --body: "Barlow", system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.05rem/1.5 var(--body); }
+  .page { max-width: 40rem; margin: 0 auto; padding: 1.25rem 1rem 3rem; }
+  a { color: var(--navy); }
+  :focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
+  .mast { border-bottom: 6px double var(--ink); padding-bottom: .6rem; margin-bottom: 1.5rem; }
+  .mast h1 { font: 800 clamp(2.6rem, 11vw, 4.5rem)/.85 var(--cond); margin: 0; }
+  .mast p { margin: .6rem 0 0; color: var(--ink-2); }
+  h2 { font: 700 1.7rem/1 var(--cond); margin: 2rem 0 .6rem; border-bottom: 2px solid var(--ink); padding-bottom: .3rem; }
+  ol { padding-left: 1.4rem; margin: 0; }
+  ol li { margin: 0 0 .8rem; padding-left: .2rem; }
+  ol li::marker { font: 700 1.2rem var(--cond); }
+  code { font: 600 1rem var(--body); background: var(--paper-2); padding: .05rem .35rem; }
+  .dl { display: inline-block; margin: .3rem 0; font: 700 1.3rem/1 var(--cond); color: var(--paper); background: var(--ink); padding: .75rem 1.1rem; text-decoration: none; }
+  .box { border: 1.5px solid var(--ink); background: var(--paper-2); padding: .8rem 1rem; margin-top: 1.5rem; }
+  .box p { margin: .3rem 0; }
+  .note { color: var(--ink-2); font-size: .95rem; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="mast">
+    <h1>Join the league</h1>
+    <p>Takes about two minutes, once, on a laptop with Chrome. After that, play on any device and your scores turn up on the <a href="./">table</a> by themselves.</p>
+  </header>
+
+  <h2>Before you start</h2>
+  <p>In Chrome on your laptop, log in to the games you play: <a href="https://www.nytimes.com/games/wordle/index.html">Wordle</a> (your NYT account), <a href="https://krillion.io/">Krillion</a>, <a href="https://chartle.cc/">Chartle</a>, <a href="https://fermi.gg/">Fermi</a> and <a href="https://farflung.game/">Farflung</a>. Use the same accounts you use on your phone.</p>
+
+  <h2>Install the connector</h2>
+  <ol>
+    <li><a class="dl" href="daily-games-extension.zip" download>Download the connector</a><br>
+        Open the downloaded file to unzip it. You'll get a folder called <code>daily-games-extension</code>. Keep it somewhere you won't delete it, such as Documents.</li>
+    <li>In Chrome, type <code>chrome://extensions</code> into the address bar and press Enter.</li>
+    <li>Turn on <b>Developer mode</b> with the switch at the top right.</li>
+    <li>Click <b>Load unpacked</b> and choose the <code>daily-games-extension</code> folder.</li>
+    <li>Click the puzzle-piece icon in Chrome's toolbar, then the pin next to <b>Daily Games League connector</b>.</li>
+  </ol>
+
+  <h2>Connect</h2>
+  <ol>
+    <li>Click the <b>DG</b> icon in the toolbar. A page opens.</li>
+    <li>Type your name as you want it on the table, then click <b>Connect</b>.</li>
+    <li>Click <b>Copy text</b> and send it to Shyam on WhatsApp. He adds you, and your scores appear within a few minutes.</li>
+  </ol>
+
+  <div class="box">
+    <p><b>Is this safe?</b> The connector reads your logins for these five games only, and locks them before they leave Chrome. Only the league's update job can unlock them, not Shyam or anyone he forwards the text to. It never sees your passwords.</p>
+    <p><b>Fermi:</b> connecting signs you out of Fermi in that browser, so the league keeps its own login. Sign back in next time you play.</p>
+    <p><b>Wordle or Farflung stopped updating?</b> Their logins expire now and then. The table will say so. Click the DG icon and Connect again, then send Shyam the new text.</p>
+  </div>
+  <p class="note">Chrome may occasionally ask about developer-mode extensions. Choose to keep it.</p>
+</div>
+</body>
+</html>
