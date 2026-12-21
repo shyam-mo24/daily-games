@@ -1018,6 +1018,23 @@
     {
       "day": "2026-12-21",
       "detail": {
+        "rounds": 5,
+        "tiers": [
+          "lost",
+          "lost",
+          "wayfarer",
+          "lost",
+          "traveller"
+        ]
+      },
+      "game": "farflung",
+      "player": "shyam",
+      "score": 125,
+      "solved": true
+    },
+    {
+      "day": "2026-12-21",
+      "detail": {
         "guesses": 3
       },
       "game": "wordle",
@@ -1026,5 +1043,5 @@
       "solved": true
     }
   ],
-  "updated_at": "2026-12-20T20:17:42+00:00"
+  "updated_at": "2026-12-21T02:40:15+00:00"
 }
