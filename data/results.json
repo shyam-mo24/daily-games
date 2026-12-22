@@ -1075,26 +1075,36 @@
       "player": "shyam",
       "score": 3,
       "solved": true
+    },
+    {
+      "day": "2026-12-22",
+      "detail": {
+        "guesses": 5
+      },
+      "game": "wordle",
+      "player": "shyam",
+      "score": 5,
+      "solved": true
     }
   ],
   "totals": {
     "shyam": {
       "wordle": {
-        "current_streak": 1,
+        "current_streak": 2,
         "guesses": {
           "1": 0,
           "2": 7,
           "3": 36,
           "4": 50,
-          "5": 48,
+          "5": 49,
           "6": 17,
           "fail": 7
         },
         "max_streak": 11,
-        "played": 165,
-        "won": 158
+        "played": 166,
+        "won": 159
       }
     }
   },
-  "updated_at": "2026-12-22T04:14:15+00:00"
+  "updated_at": "2026-12-22T18:14:48+00:00"
 }
