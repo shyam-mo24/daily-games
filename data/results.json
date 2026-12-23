@@ -1079,6 +1079,68 @@
     {
       "day": "2026-12-22",
       "detail": {
+        "guesses": 4,
+        "title": "Cheese production"
+      },
+      "game": "chartle",
+      "player": "shyam",
+      "score": 4,
+      "solved": true
+    },
+    {
+      "day": "2026-12-22",
+      "detail": {
+        "rounds": 5,
+        "tiers": [
+          "farflung",
+          "uncharted",
+          "lost",
+          "uncharted",
+          "lost"
+        ]
+      },
+      "game": "farflung",
+      "player": "shyam",
+      "score": 270,
+      "solved": true
+    },
+    {
+      "day": "2026-12-22",
+      "detail": {
+        "missing_answers": [],
+        "per_question": [
+          65.7,
+          77.2,
+          97.6
+        ]
+      },
+      "game": "fermi",
+      "player": "shyam",
+      "score": 240.5,
+      "solved": true
+    },
+    {
+      "day": "2026-12-22",
+      "detail": {
+        "game_no": 160,
+        "tiers": [
+          "deepcut",
+          "rare",
+          "deepcut",
+          "deepcut",
+          "miss",
+          "deepcut",
+          "rare"
+        ]
+      },
+      "game": "krillion",
+      "player": "shyam",
+      "score": 460,
+      "solved": true
+    },
+    {
+      "day": "2026-12-22",
+      "detail": {
         "guesses": 5
       },
       "game": "wordle",
@@ -1106,5 +1168,5 @@
       }
     }
   },
-  "updated_at": "2026-12-22T18:14:48+00:00"
+  "updated_at": "2026-12-23T03:39:44+00:00"
 }
