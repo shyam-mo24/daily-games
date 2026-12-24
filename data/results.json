@@ -1147,26 +1147,115 @@
       "player": "shyam",
       "score": 5,
       "solved": true
+    },
+    {
+      "day": "2026-12-23",
+      "detail": {
+        "rounds": 5,
+        "tiers": [
+          "traveller",
+          "wayfarer",
+          "lost",
+          "wayfarer",
+          "lost"
+        ]
+      },
+      "game": "farflung",
+      "player": "shyam",
+      "score": 195,
+      "solved": true
+    },
+    {
+      "day": "2026-12-24",
+      "detail": {
+        "guesses": 5,
+        "title": "Milk production per capita"
+      },
+      "game": "chartle",
+      "player": "shyam",
+      "score": 6,
+      "solved": false
+    },
+    {
+      "day": "2026-12-24",
+      "detail": {
+        "rounds": 5,
+        "tiers": [
+          "farflung",
+          "wayfarer",
+          "farflung",
+          "wayfarer",
+          "farflung"
+        ]
+      },
+      "game": "farflung",
+      "player": "shyam",
+      "score": 440,
+      "solved": true
+    },
+    {
+      "day": "2026-12-24",
+      "detail": {
+        "missing_answers": [],
+        "per_question": [
+          88.0,
+          72.6,
+          88.3
+        ]
+      },
+      "game": "fermi",
+      "player": "shyam",
+      "score": 248.9,
+      "solved": true
+    },
+    {
+      "day": "2026-12-24",
+      "detail": {
+        "game_no": 162,
+        "tiers": [
+          "rare",
+          "rare",
+          "schooler",
+          "rare",
+          "rare",
+          "plankton",
+          "rare"
+        ]
+      },
+      "game": "krillion",
+      "player": "shyam",
+      "score": 340,
+      "solved": true
+    },
+    {
+      "day": "2026-12-24",
+      "detail": {
+        "guesses": 5
+      },
+      "game": "wordle",
+      "player": "shyam",
+      "score": 5,
+      "solved": true
     }
   ],
   "totals": {
     "shyam": {
       "wordle": {
-        "current_streak": 2,
+        "current_streak": 1,
         "guesses": {
           "1": 0,
           "2": 7,
           "3": 36,
           "4": 50,
-          "5": 49,
+          "5": 50,
           "6": 17,
           "fail": 7
         },
         "max_streak": 11,
-        "played": 166,
-        "won": 159
+        "played": 167,
+        "won": 160
       }
     }
   },
-  "updated_at": "2026-12-24T03:42:37+00:00"
+  "updated_at": "2026-12-24T17:55:29+00:00"
 }
