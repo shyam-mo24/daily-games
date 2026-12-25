@@ -1268,6 +1268,25 @@
     {
       "day": "2026-12-25",
       "detail": {
+        "game_no": 163,
+        "tiers": [
+          "schooler",
+          "rare",
+          "schooler",
+          "deepcut",
+          "rare",
+          "rare",
+          "rare"
+        ]
+      },
+      "game": "krillion",
+      "player": "shyam",
+      "score": 385,
+      "solved": true
+    },
+    {
+      "day": "2026-12-25",
+      "detail": {
         "guesses": 4
       },
       "game": "wordle",
@@ -1295,5 +1314,5 @@
       }
     }
   },
-  "updated_at": "2026-12-25T03:23:56+00:00"
+  "updated_at": "2026-12-25T17:55:41+00:00"
 }
