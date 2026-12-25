@@ -1236,26 +1236,64 @@
       "player": "shyam",
       "score": 5,
       "solved": true
+    },
+    {
+      "day": "2026-12-25",
+      "detail": {
+        "guesses": 1,
+        "title": "Nobel Prize laureates"
+      },
+      "game": "chartle",
+      "player": "shyam",
+      "score": 1,
+      "solved": true
+    },
+    {
+      "day": "2026-12-25",
+      "detail": {
+        "rounds": 5,
+        "tiers": [
+          "farflung",
+          "wayfarer",
+          "lost",
+          "lost",
+          "traveller"
+        ]
+      },
+      "game": "farflung",
+      "player": "shyam",
+      "score": 225,
+      "solved": true
+    },
+    {
+      "day": "2026-12-25",
+      "detail": {
+        "guesses": 4
+      },
+      "game": "wordle",
+      "player": "shyam",
+      "score": 4,
+      "solved": true
     }
   ],
   "totals": {
     "shyam": {
       "wordle": {
-        "current_streak": 1,
+        "current_streak": 2,
         "guesses": {
           "1": 0,
           "2": 7,
           "3": 36,
-          "4": 50,
+          "4": 51,
           "5": 50,
           "6": 17,
           "fail": 7
         },
         "max_streak": 11,
-        "played": 167,
-        "won": 160
+        "played": 168,
+        "won": 161
       }
     }
   },
-  "updated_at": "2026-12-24T17:55:29+00:00"
+  "updated_at": "2026-12-25T03:23:56+00:00"
 }
