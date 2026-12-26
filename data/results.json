@@ -1314,6 +1314,21 @@
     {
       "day": "2026-12-26",
       "detail": {
+        "missing_answers": [],
+        "per_question": [
+          89.6,
+          0.0,
+          78.9
+        ]
+      },
+      "game": "fermi",
+      "player": "shyam",
+      "score": 168.5,
+      "solved": true
+    },
+    {
+      "day": "2026-12-26",
+      "detail": {
         "guesses": 3
       },
       "game": "wordle",
@@ -1341,5 +1356,5 @@
       }
     }
   },
-  "updated_at": "2026-12-26T03:23:06+00:00"
+  "updated_at": "2026-12-26T16:58:10+00:00"
 }
