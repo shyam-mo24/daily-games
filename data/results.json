@@ -802,14 +802,14 @@
         "tiers": [
           "uncharted",
           "farflung",
-          "lost",
+          "uncharted",
           "uncharted",
           "traveller"
         ]
       },
       "game": "farflung",
       "player": "shyam",
-      "score": 325,
+      "score": 410,
       "solved": true
     },
     {
@@ -1293,26 +1293,53 @@
       "player": "shyam",
       "score": 4,
       "solved": true
+    },
+    {
+      "day": "2026-12-26",
+      "detail": {
+        "rounds": 5,
+        "tiers": [
+          "uncharted",
+          "uncharted",
+          "wayfarer",
+          "traveller",
+          "wayfarer"
+        ]
+      },
+      "game": "farflung",
+      "player": "shyam",
+      "score": 365,
+      "solved": true
+    },
+    {
+      "day": "2026-12-26",
+      "detail": {
+        "guesses": 3
+      },
+      "game": "wordle",
+      "player": "shyam",
+      "score": 3,
+      "solved": true
     }
   ],
   "totals": {
     "shyam": {
       "wordle": {
-        "current_streak": 2,
+        "current_streak": 3,
         "guesses": {
           "1": 0,
           "2": 7,
-          "3": 36,
+          "3": 37,
           "4": 51,
           "5": 50,
           "6": 17,
           "fail": 7
         },
         "max_streak": 11,
-        "played": 168,
-        "won": 161
+        "played": 169,
+        "won": 162
       }
     }
   },
-  "updated_at": "2026-12-25T17:55:41+00:00"
+  "updated_at": "2026-12-26T03:23:06+00:00"
 }
