@@ -1329,11 +1329,58 @@
     {
       "day": "2026-12-26",
       "detail": {
+        "game_no": 164,
+        "tiers": [
+          "deepcut",
+          "deepcut",
+          "deepcut",
+          "rare",
+          "schooler",
+          "rare",
+          "schooler"
+        ]
+      },
+      "game": "krillion",
+      "player": "shyam",
+      "score": 435,
+      "solved": true
+    },
+    {
+      "day": "2026-12-26",
+      "detail": {
         "guesses": 3
       },
       "game": "wordle",
       "player": "shyam",
       "score": 3,
+      "solved": true
+    },
+    {
+      "day": "2026-12-27",
+      "detail": {
+        "guesses": 5,
+        "title": "Death rate from ebola"
+      },
+      "game": "chartle",
+      "player": "shyam",
+      "score": 6,
+      "solved": false
+    },
+    {
+      "day": "2026-12-27",
+      "detail": {
+        "rounds": 5,
+        "tiers": [
+          "uncharted",
+          "wayfarer",
+          "wayfarer",
+          "lost",
+          "uncharted"
+        ]
+      },
+      "game": "farflung",
+      "player": "shyam",
+      "score": 310,
       "solved": true
     }
   ],
@@ -1356,5 +1403,5 @@
       }
     }
   },
-  "updated_at": "2026-12-26T16:58:10+00:00"
+  "updated_at": "2026-12-27T02:51:32+00:00"
 }
