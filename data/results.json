@@ -1382,15 +1382,87 @@
       "player": "shyam",
       "score": 310,
       "solved": true
+    },
+    {
+      "day": "2026-12-27",
+      "detail": {
+        "missing_answers": [],
+        "per_question": [
+          94.4,
+          78.5,
+          10.1
+        ]
+      },
+      "game": "fermi",
+      "player": "shyam",
+      "score": 183.0,
+      "solved": true
+    },
+    {
+      "day": "2026-12-27",
+      "detail": {
+        "game_no": 165,
+        "tiers": [
+          "rare",
+          "schooler",
+          "miss",
+          "deepcut",
+          "rare",
+          "rare",
+          "rare"
+        ]
+      },
+      "game": "krillion",
+      "player": "shyam",
+      "score": 355,
+      "solved": true
+    },
+    {
+      "day": "2026-12-28",
+      "detail": {
+        "guesses": 2,
+        "title": "Population under the age of 25"
+      },
+      "game": "chartle",
+      "player": "shyam",
+      "score": 2,
+      "solved": true
+    },
+    {
+      "day": "2026-12-28",
+      "detail": {
+        "rounds": 5,
+        "tiers": [
+          "wayfarer",
+          "lost",
+          "lost",
+          "wayfarer",
+          "lost"
+        ]
+      },
+      "game": "farflung",
+      "player": "shyam",
+      "score": 140,
+      "solved": true
+    },
+    {
+      "day": "2026-12-28",
+      "detail": {
+        "guesses": 2
+      },
+      "game": "wordle",
+      "player": "shyam",
+      "score": 2,
+      "solved": true
     }
   ],
   "totals": {
     "shyam": {
       "wordle": {
-        "current_streak": 3,
+        "current_streak": 1,
         "guesses": {
           "1": 0,
-          "2": 7,
+          "2": 8,
           "3": 37,
           "4": 51,
           "5": 50,
@@ -1398,10 +1470,10 @@
           "fail": 7
         },
         "max_streak": 11,
-        "played": 169,
-        "won": 162
+        "played": 170,
+        "won": 163
       }
     }
   },
-  "updated_at": "2026-12-27T17:29:56+00:00"
+  "updated_at": "2026-12-28T03:19:22+00:00"
 }
