@@ -1454,26 +1454,98 @@
       "player": "shyam",
       "score": 2,
       "solved": true
+    },
+    {
+      "day": "2026-12-29",
+      "detail": {
+        "guesses": 5,
+        "title": "Exports of oats"
+      },
+      "game": "chartle",
+      "player": "shyam",
+      "score": 6,
+      "solved": false
+    },
+    {
+      "day": "2026-12-29",
+      "detail": {
+        "rounds": 5,
+        "tiers": [
+          "wayfarer",
+          "lost",
+          "lost",
+          "lost",
+          "lost"
+        ]
+      },
+      "game": "farflung",
+      "player": "shyam",
+      "score": 70,
+      "solved": true
+    },
+    {
+      "day": "2026-12-29",
+      "detail": {
+        "missing_answers": [],
+        "per_question": [
+          54.0,
+          92.0,
+          79.8
+        ]
+      },
+      "game": "fermi",
+      "player": "shyam",
+      "score": 225.8,
+      "solved": true
+    },
+    {
+      "day": "2026-12-29",
+      "detail": {
+        "game_no": 167,
+        "tiers": [
+          "rare",
+          "deepcut",
+          "plankton",
+          "deepcut",
+          "deepcut",
+          "rare",
+          "deepcut"
+        ]
+      },
+      "game": "krillion",
+      "player": "shyam",
+      "score": 470,
+      "solved": true
+    },
+    {
+      "day": "2026-12-29",
+      "detail": {
+        "guesses": 4
+      },
+      "game": "wordle",
+      "player": "shyam",
+      "score": 4,
+      "solved": true
     }
   ],
   "totals": {
     "shyam": {
       "wordle": {
-        "current_streak": 1,
+        "current_streak": 2,
         "guesses": {
           "1": 0,
           "2": 8,
           "3": 37,
-          "4": 51,
+          "4": 52,
           "5": 50,
           "6": 17,
           "fail": 7
         },
         "max_streak": 11,
-        "played": 170,
-        "won": 163
+        "played": 171,
+        "won": 164
       }
     }
   },
-  "updated_at": "2026-12-29T04:57:30+00:00"
+  "updated_at": "2026-12-29T19:05:06+00:00"
 }
