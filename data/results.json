@@ -1526,26 +1526,84 @@
       "player": "shyam",
       "score": 4,
       "solved": true
+    },
+    {
+      "day": "2026-12-30",
+      "detail": {
+        "guesses": 1,
+        "title": "Foreign aid given"
+      },
+      "game": "chartle",
+      "player": "shyam",
+      "score": 1,
+      "solved": true
+    },
+    {
+      "day": "2026-12-30",
+      "detail": {
+        "rounds": 5,
+        "tiers": [
+          "wayfarer",
+          "wayfarer",
+          "lost",
+          "wayfarer",
+          "uncharted"
+        ]
+      },
+      "game": "farflung",
+      "player": "shyam",
+      "score": 295,
+      "solved": true
+    },
+    {
+      "day": "2026-12-30",
+      "detail": {
+        "game_no": 168,
+        "tiers": [
+          "rare",
+          "schooler",
+          "deepcut",
+          "rare",
+          "schooler",
+          "deepcut",
+          "rare"
+        ]
+      },
+      "game": "krillion",
+      "player": "shyam",
+      "score": 410,
+      "solved": true
+    },
+    {
+      "day": "2026-12-31",
+      "detail": {
+        "guesses": 2,
+        "title": "Chickpea production"
+      },
+      "game": "chartle",
+      "player": "shyam",
+      "score": 2,
+      "solved": true
     }
   ],
   "totals": {
     "shyam": {
       "wordle": {
-        "current_streak": 2,
+        "current_streak": 4,
         "guesses": {
           "1": 0,
           "2": 8,
-          "3": 37,
-          "4": 52,
+          "3": 38,
+          "4": 53,
           "5": 50,
           "6": 17,
           "fail": 7
         },
         "max_streak": 11,
-        "played": 171,
-        "won": 164
+        "played": 173,
+        "won": 166
       }
     }
   },
-  "updated_at": "2026-12-30T03:44:05+00:00"
+  "updated_at": "2026-12-30T23:17:34+00:00"
 }
