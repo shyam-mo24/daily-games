@@ -1584,6 +1584,23 @@
       "player": "shyam",
       "score": 2,
       "solved": true
+    },
+    {
+      "day": "2026-12-31",
+      "detail": {
+        "rounds": 5,
+        "tiers": [
+          "uncharted",
+          "lost",
+          "wayfarer",
+          "uncharted",
+          "wayfarer"
+        ]
+      },
+      "game": "farflung",
+      "player": "shyam",
+      "score": 310,
+      "solved": true
     }
   ],
   "totals": {
@@ -1605,5 +1622,5 @@
       }
     }
   },
-  "updated_at": "2026-12-30T23:17:34+00:00"
+  "updated_at": "2026-12-31T03:53:20+00:00"
 }
