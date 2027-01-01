@@ -1620,6 +1620,25 @@
       "player": "shyam",
       "score": 465,
       "solved": true
+    },
+    {
+      "day": "2027-01-01",
+      "detail": {
+        "game_no": 170,
+        "tiers": [
+          "plankton",
+          "plankton",
+          "rare",
+          "rare",
+          "plankton",
+          "rare",
+          "plankton"
+        ]
+      },
+      "game": "krillion",
+      "player": "shyam",
+      "score": 220,
+      "solved": true
     }
   ],
   "totals": {
@@ -1641,5 +1660,5 @@
       }
     }
   },
-  "updated_at": "2027-01-01T04:02:00+00:00"
+  "updated_at": "2027-01-01T19:00:24+00:00"
 }
