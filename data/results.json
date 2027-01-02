@@ -1624,6 +1624,23 @@
     {
       "day": "2027-01-01",
       "detail": {
+        "rounds": 5,
+        "tiers": [
+          "wayfarer",
+          "wayfarer",
+          "farflung",
+          "lost",
+          "traveller"
+        ]
+      },
+      "game": "farflung",
+      "player": "shyam",
+      "score": 295,
+      "solved": true
+    },
+    {
+      "day": "2027-01-01",
+      "detail": {
         "game_no": 170,
         "tiers": [
           "plankton",
@@ -1639,26 +1656,64 @@
       "player": "shyam",
       "score": 220,
       "solved": true
+    },
+    {
+      "day": "2027-01-02",
+      "detail": {
+        "guesses": 5,
+        "title": "Number of live horses"
+      },
+      "game": "chartle",
+      "player": "shyam",
+      "score": 6,
+      "solved": false
+    },
+    {
+      "day": "2027-01-02",
+      "detail": {
+        "rounds": 5,
+        "tiers": [
+          "wayfarer",
+          "uncharted",
+          "wayfarer",
+          "lost",
+          "uncharted"
+        ]
+      },
+      "game": "farflung",
+      "player": "shyam",
+      "score": 310,
+      "solved": true
+    },
+    {
+      "day": "2027-01-02",
+      "detail": {
+        "guesses": 3
+      },
+      "game": "wordle",
+      "player": "shyam",
+      "score": 3,
+      "solved": true
     }
   ],
   "totals": {
     "shyam": {
       "wordle": {
-        "current_streak": 4,
+        "current_streak": 1,
         "guesses": {
           "1": 0,
           "2": 8,
-          "3": 38,
+          "3": 39,
           "4": 53,
           "5": 50,
           "6": 17,
           "fail": 7
         },
         "max_streak": 11,
-        "played": 173,
-        "won": 166
+        "played": 174,
+        "won": 167
       }
     }
   },
-  "updated_at": "2027-01-01T19:00:24+00:00"
+  "updated_at": "2027-01-02T03:42:04+00:00"
 }
